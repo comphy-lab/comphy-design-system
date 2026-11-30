@@ -33,6 +33,8 @@ Do **not** use `fonts.googleapis.com`, `fonts.gstatic.com`, Bunny, or other font
 
 Each face includes latin + latin-ext woff2. Provenance: fuller pack from `comphy-lab/club`; licence text from `comphy-lab/qr-codes`.
 
+`fonts.css` also declares **Fraunces Fallback**, second in `--t-serif`. It downloads nothing: it is local Georgia (then Liberation Serif, then Times New Roman) with `size-adjust: 113%` (110% italic), so its advance width matches Fraunces. Its `unicode-range` lists only the code points the Fraunces woff2 files actually contain, so glyphs Fraunces lacks (Greek, maths, thin space) still fall through to Georgia/serif unscaled. Headings render in it while the Fraunces woff2 is in flight and do not rewrap when Fraunces swaps in. Load `fonts.css` with `tokens.css`; without it the name is skipped and the stack behaves as before.
+
 ## Direction at a glance
 
 - **Paper before pixels.** Body surface is warm off-white `#f3efe8`, never pure white. Screens should feel like good editorial print.
@@ -56,13 +58,27 @@ Each face includes latin + latin-ext woff2. Provenance: fuller pack from `comphy
 
 Flipping `<html data-theme="dark">` rewires paper/ink without touching components. Brand hues stay intact.
 
+### Brand hues as text
+
+The brand hues are too dark for type on dark surfaces. These tokens carry brand-coloured text in both themes; use them instead of raw hex in dark-mode rules.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--c-brand-purple-text` | `var(--c-brand-purple)` `#68236d` | `#d99adc` | Purple type: dark-mode headings, `.chip--brand` |
+| `--c-brand-blue-text` | `var(--c-brand-blue)` `#0056b3` | `#8fb8ff` | Blue type: prose links, `.chip--blue` |
+| `--c-eyebrow` | `var(--c-brand-purple)` `#68236d` | `#c09bc4` | `.eyebrow` |
+| `--c-accent-coral-label` | `#b03c00` | `#ff9966` | `.chip--coral` label on its 10% tint |
+| `--c-btn-fg` | `var(--c-accent-teal-fg)` `#ffffff` | `#0c1a19` | `.btn` label on teal |
+
+The values are the ones these components already used, so adopting the tokens changes no pixels. Fills, borders and tints keep the base hue (`--c-brand-purple`, `--c-accent-coral`, …).
+
 ### Coral as text
 
 `--c-accent-coral` (`#cf4900`) is the fill: swatches, chip grounds, avatar gradients. It is not body text. On 13 Oct 2026 it measured 3.97:1 on `#f3efe8` and 4.48:1 on `#fffdf9` (WebAIM, WCAG 2). Both fail AA for normal text. `#f3efe8` is `--c-paper`, and it is the panel colour named in that audit. This system's `.panel` is glass; its rendered light ground is `#fcfaf5`, which is a separate, lighter surface.
 
 Text on those surfaces uses `--c-accent-coral-text`. In light mode that is `#c04400`, the same hue (about 21°) darkened until it clears 4.5:1. `<strong>` and other coral text, including thesis links, use this token. In dark mode the fill is too dark for text (3.84:1 on `--c-surface-strong` `#1c1915`, 4.17:1 on `--c-paper` `#12100d`), so the text token is `#ff6714`, the same hue lifted until it clears 4.5:1 with margin. The fill does not change in either theme.
 
-The coral chip keeps the 10% fill tint. That tint renders darker than the surface under it (`#efddd0` on paper, `#f7e7db` on the light panel), so the light label is `#b03c00` (same hue). Dark chip text stays `#ff9966`.
+The coral chip keeps the 10% fill tint. That tint renders darker than the surface under it (`#efddd0` on paper, `#f7e7db` on the light panel), so the light label is `#b03c00` (same hue). Dark chip text stays `#ff9966`. Both are `--c-accent-coral-label`.
 
 | Pair | Before `#cf4900` | After (light) |
 |---|---|---|
