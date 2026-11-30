@@ -33,7 +33,7 @@ Do **not** use `fonts.googleapis.com`, `fonts.gstatic.com`, Bunny, or other font
 
 Each face includes latin + latin-ext woff2. Provenance: fuller pack from `comphy-lab/club`; licence text from `comphy-lab/qr-codes`.
 
-`fonts.css` also declares **Fraunces Fallback**, second in `--t-serif`. It downloads nothing: it is local Georgia (then Liberation Serif, then Times New Roman) with `size-adjust: 113%` (110% italic), so its advance width matches Fraunces. Its `unicode-range` lists only the code points the Fraunces woff2 files actually contain, so glyphs Fraunces lacks (Greek, maths, thin space) still fall through to Georgia/serif unscaled. Headings render in it while the Fraunces woff2 is in flight and do not rewrap when Fraunces swaps in. Load `fonts.css` with `tokens.css`; without it the name is skipped and the stack behaves as before.
+`fonts.css` also declares **Fraunces Fallback**, second in `--t-serif`. It downloads nothing: it is local Georgia (then Liberation Serif, then Times New Roman) with `size-adjust: 113%` (110% italic), so its advance width matches Fraunces. Its `unicode-range` lists only the code points the Fraunces woff2 files actually contain, so glyphs Fraunces lacks (Greek, maths, thin space) still fall through to Georgia/serif unscaled. Headings render in it while the Fraunces woff2 is in flight, which reduces the width change when Fraunces swaps in; a heading close to a line break can still rewrap. Load `fonts.css` with `tokens.css`; without it the name is skipped and the stack behaves as before.
 
 ## Direction at a glance
 

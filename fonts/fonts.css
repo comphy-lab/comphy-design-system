@@ -22,8 +22,8 @@
    Fraunces Fallback (second in --t-serif) downloads nothing. It is local
    Georgia (Liberation Serif, Times New Roman where Georgia is absent)
    with size-adjust set so its advance width matches Fraunces. It renders
-   while the Fraunces woff2 is in flight, so headings do not rewrap when
-   Fraunces swaps in. Only size-adjust is set: headings use a fixed
+   while the Fraunces woff2 is in flight and reduces the width change when
+   Fraunces swaps in (a heading close to a line break can still rewrap). Only size-adjust is set: headings use a fixed
    line-height, so ascent/descent overrides would not change the line box.
    unicode-range lists only the code points the two Fraunces woff2 files
    actually map (read from their cmaps, not their declared subsets), so a
