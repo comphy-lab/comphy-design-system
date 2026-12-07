@@ -21,7 +21,7 @@ Mirror of the Claude Design project **CoMPhy Lab Design System** (`2cdc2831-a1e8
 ## Rules
 
 - Never redefine a token locally. Reference the CSS variable from `tokens.css`.
-- Paper (`--c-paper`), not `#fff`. Teal (`--c-accent-teal`) is the only interactive accent.
+- Paper (`--c-paper`), not `#fff`. Teal (`--c-accent-teal`) is the only interactive accent and the only link colour; coral is non-interactive emphasis, never a link and never underlined.
 - The four-stop brand gradient clips into type on the hero only — never on chrome, body text or UI.
 - Changing a core colour here is a cross-repo decision. Check the sibling theme and design-system repos in the `comphy-themes` project before you do it.
 - Pull with the `DesignSync` read methods; push with `/design-sync`, one component at a time. Never wholesale-replace the remote project.
